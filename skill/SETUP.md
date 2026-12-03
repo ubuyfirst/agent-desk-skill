@@ -11,7 +11,7 @@ No interview, no multi-round wizard. One message of numbered guesses the user ca
 
 ## Rules for setup
 
-1. **Read only.** The scan and your sampling read files and list things. They never change a file outside `desk/`, never call a write tool, never post, never install anything.
+1. **Read only.** The scan and your sampling read files and list things. They never change a file outside `desk/`, never call a write tool, never post, never install anything. The one exception comes after a yes: the morning run (see step 7).
 2. **Write only inside `desk/`:** `scan.json`, `scan.md`, `SETUP-NOTES.md`, `desk.config.json`, `desk.json`, `projects/`.
 3. **No secrets.** Never copy an environment value, token, header, URL with a key in it, or full hook command into anything you write. Server names, file paths and script file names are enough.
 4. **It stays local.** The scan and the notes describe the user's setup. Suggest these lines for their `.gitignore`: `desk/scan.json`, `desk/scan.md`, `desk/SETUP-NOTES.md`.
@@ -25,7 +25,7 @@ Run `node desk/scan.js --schedulers` from the project root. It is read-only and 
 
 Read `scan.md` first, then the parts of `scan.json` you need. `stats.truncated` tells you where it stopped short (a depth cap, a list cap); sample those places yourself if they matter.
 
-`scan.md` ends with a **feature readiness table** (`readiness` in `scan.json`): for each feature of the desk, what drives it (a file, a folder, the transcripts, a hook, a config key), what the scan found, a status (`on`, `ready` or `needs a step`) and the one step that turns it on. The features: projects and their records, priority flags and lanes, the list and its folders, the map, this week's two, last 24 hours, the sessions panel, the waiting-on-you board rows, the vault. For the sessions panel it counts this project's recent Claude Code transcripts (file counts and dates only, never their text); for the vault it checks whether Obsidian is installed. Both are skipped with `--no-home`.
+`scan.md` ends with a **feature readiness table** (`readiness` in `scan.json`): for each feature of the desk, what drives it (a file, a folder, the transcripts, a hook, a config key), what the scan found, a status (`on`, `ready` or `needs a step`) and the one step that turns it on. The features: projects and their records, priority flags and lanes, the list and its folders, the map, this week's two, last 24 hours, the sessions panel, the waiting-on-you board rows, resume prompts and review links, the vault, the morning run. For the sessions panel it counts this project's recent Claude Code transcripts (file counts and dates only, never their text); for the vault it checks whether Obsidian is installed; for the morning run it lists scheduled jobs whose names look desk-related. Both are skipped with `--no-home`.
 
 ### 2. Check what you can actually reach
 
@@ -70,8 +70,9 @@ Six sections, short:
 2. **What I think you are:** the user type, the project types, and the two or three cues that made you think so.
 3. **How the desk will read your work:** for each source, what you read and how often; where each project's status, kickoff and activity come from.
 4. **Feature readiness:** the table from the end of `scan.md`, one row per feature, corrected with what you checked at runtime. A source that is configured but needs sign-in does not make a feature ready; say so in its row. Keep the five columns: feature, what drives it, what you found, status, the one step that turns it on. A feature that needs a step the user may want can become one numbered guess in the steering message.
-5. **Gaps and suggestions:** from "Gaps worth offering", only the ones that fit, each as an offer with what it would take.
-6. **What I won't touch:** the read-only list (trackers, mail, calendar, repos, instruction files, hooks), and anything the user's own rules forbid.
+5. **Your wiring guide:** the steps that turn on every feature that is not on yet, in the order that unlocks the most first. One line each: the step, who does it (you or me), and about how long it takes. Mark the ones the steering message offers as numbered guesses.
+6. **Gaps and suggestions:** from "Gaps worth offering", only the ones that fit, each as an offer with what it would take.
+7. **What I won't touch:** the read-only list (trackers, mail, calendar, repos, instruction files, hooks), and anything the user's own rules forbid.
 
 An example, made up, is `example/harness-scan/SETUP-NOTES.md`.
 
@@ -91,6 +92,7 @@ I read your setup (notes in desk/SETUP-NOTES.md). Here is what I'll do unless yo
 7. GitHub: none found, so I'll skip it.
 8. At most three active projects; dates as m/d.
 9. Suggestion, not done: a close step that turns your SessionEnd markers into rows. Say "yes 9" if you want it.
+10. Suggestion, not done: the morning run, at 6:30 on weekdays, so the page is fresh and open when you sit down. Say "yes 10" and I'll schedule it.
 
 Reply with fixes by number, or "go".
 ```
@@ -104,6 +106,7 @@ Then stop and wait for the reply.
 - Create `desk/desk.json` with every key from the contract, set to empty, and an empty `desk/projects/`.
 - Suggest the `.gitignore` lines (the data, the vault folder `desk/vault/`, plus the three setup files).
 - A "yes" to a suggestion: say what you will build and where, then build it after the first read, not before.
+- A "yes" to the morning run: after the first read, schedule `schedule/desk-morning.ps1` (Windows Task Scheduler, the commands at the top of the file), `schedule/local.desk.morning.plist` (macOS launchd) or the line in `schedule/crontab.txt` (Linux cron), with the user's project path and time. Show the exact command before you run it, and say how to remove it. If the user's harness is not Claude Code, swap the `claude -p` call in the script for its headless mode first, or say that it falls back to the no-model refresh.
 - Go on to **Fresh read** in `SKILL.md`. It ends by opening the page.
 
 ## What to look for
@@ -192,3 +195,4 @@ Offer only what fits what you found missing. Each one is a suggestion; nothing i
 - **A status block and a resume card:** a status block at the top of every project, and a next-session prompt written at the end of each session. The desk reads both; the resume card becomes the "Resume in a new chat" message.
 - **A cheap end-of-session marker:** a SessionEnd hook that only drops a marker, plus a separate close step that turns markers into rows, with prompt text and paths left out.
 - **An open-items register:** one "yours to decide" file per project, so a question is asked once and its answer is kept.
+- **The morning run:** a scheduled job from `schedule/` so the page is refreshed and open before the user sits down. Offer it when the readiness table says it needs a step.

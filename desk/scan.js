@@ -651,11 +651,21 @@ const readiness = [
     `decision sheets: ${found.decision_sheets.length}; open-items files: ${found.open_items.length}; tracker servers: ${trackers.join(", ") || "none"}; gh: ${tools.gh ? "yes" : "no"}; mail servers: ${mails.join(", ") || "none"}`,
     board && arr(board.waiting).length ? "on" : found.decision_sheets.length || found.open_items.length || trackers.length || tools.gh || mails.length ? "ready" : "needs a step",
     found.decision_sheets.length || found.open_items.length || trackers.length || tools.gh || mails.length ? "Check at setup which of these you can reach now; a server that needs sign-in is not a source yet." : "Keep a \"yours to decide\" file in each project, or connect your tracker's MCP server, read only."),
+  R("Resume prompts and review links",
+    "a next-session prompt in each project folder (the newest becomes the project's Resume in a new chat, a first message to copy); review, closeout and resume.open on each record, the files and links one click away",
+    `${projList.filter((p) => !p.part_of && p.kickoffs).length} of ${projList.filter((p) => !p.part_of).length} project folders with a next-session prompt (${found.kickoffs.length} prompts in all); ${records.filter((r) => r.resume && r.resume.kickoff).length} of ${records.length} records with a resume prompt; ${records.filter((r) => arr(r.review).length).length} with review links`,
+    records.length && records.some((r) => r.resume && r.resume.kickoff) ? "on" : found.kickoffs.length ? "ready" : "needs a step",
+    found.kickoffs.length ? "Nothing: each read copies the newest prompt into the record and links what waits for your review." : "Have your agent end each session by writing a NEXT-SESSION-PROMPT.md in the project's folder (setup can offer a rule for it); the read turns the newest into a Resume in a new chat button."),
   R("The vault",
     `node desk/vault.js writes the same records as an Obsidian vault (default ${deskRel}/vault/); vault.notes_dir adds the notes your agent keeps`,
     [`Obsidian: ${obsidian == null ? "not checked (--no-home)" : obsidian ? "installed" : "not found"}`, `agent memory: ${memory.length ? `${memory[0].path} (${memory[0].files} notes)` : "none found"}`].join("; "),
     isDir(path.join(DESKDIR, (cfgOK && cfgOK.vault && cfgOK.vault.path) || "vault")) ? "on" : records.length ? "ready" : "needs a step",
     records.length ? `Run node desk/vault.js and open the folder it names as a vault in Obsidian${memory.length ? `; add "vault": { "notes_dir": "${memory[0].path}" } to file the agent's notes beside their projects` : ""}.` : "It needs records first: run /desk, then node desk/vault.js."),
+  R("The morning run",
+    "a scheduled job that runs schedule/desk-morning (Task Scheduler on Windows, launchd on macOS, cron on Linux) so the page is fresh and open before you sit down; it falls back to refresh.js when the agent run fails",
+    schedulers == null ? "not checked (pass --schedulers)" : schedulers.error ? `could not list jobs: ${schedulers.error}` : `scheduled jobs that look desk-related: ${schedulers.jobs.filter((j) => /desk/i.test(j)).join(", ") || "none"}`,
+    schedulers && schedulers.jobs.some((j) => /desk/i.test(j)) ? "on" : "needs a step",
+    process.platform === "win32" ? "Say yes at setup and the agent registers schedule/desk-morning.ps1 (the commands are at the top of that file); or run them yourself." : process.platform === "darwin" ? "Say yes at setup and the agent loads schedule/local.desk.morning.plist with launchctl (steps in the file); or do it yourself." : "Say yes at setup and the agent adds the line in schedule/crontab.txt with crontab -e; or add it yourself."),
 ];
 
 const scan = {

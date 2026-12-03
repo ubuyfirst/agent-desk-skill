@@ -43,7 +43,18 @@ From the table in `scan.md`, corrected with what I could reach at runtime. **on*
 | Last 24 hours | `last_day` in `desk.json`, written by every read | no read yet | ready | Nothing: it fills from the second read on. |
 | The sessions panel | `sessions.js`: your Claude Code transcripts for this folder, the git log, `sessions.md` | `sessions.md` (3 rows); no git repo; transcripts not checked (the example skips the user folder) | ready | Nothing: the morning refresh counts them. Commits count too once the folder is a git repo. |
 | The waiting-on-you board rows | decision sheets, Trello cards, the calendar | the capstone's `decisions.md`; `trello` answers, read only | ready | Nothing. A "yours to decide" file in the other two projects would add their questions (see suggestion 2). |
+| Resume prompts and review links | a `NEXT-SESSION-PROMPT.md` in each project folder; review and close-out links on each record | all three projects have a next-session prompt; the capstone's prototype v2 waits for your review | ready | Nothing: each read turns the newest prompt into **Resume in a new chat** and links what waits for you. |
 | The vault | `node desk/vault.js`, from the records | no records yet; Obsidian not checked | needs a step | After the first read, run `node desk/vault.js` and open `desk/vault/` in Obsidian, if you use it. |
+| The morning run | a scheduled job running `schedule/desk-morning.ps1` | no desk job among your scheduled tasks | needs a step | Say "yes 10" and I'll schedule it for 6:30 on weekdays, after the first read. |
+
+## Your wiring guide
+
+What turns on the rest, in order. Everything else is on after the first read.
+
+1. **Say "go"** to the steering message (you, a minute). The first read writes the three records, this week's two and the board.
+2. **The morning run:** say "yes 10" (you, a word; me, two minutes). I show the Task Scheduler command before I run it, and how to remove it.
+3. **The vault**, if you use Obsidian: run `node desk/vault.js` after the first read and open `desk/vault/` as a vault (you, two minutes).
+4. **Questions for the other two projects:** a "yours to decide" file in each (me, on your yes to suggestion 2).
 
 ## Gaps and suggestions
 

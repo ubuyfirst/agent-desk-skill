@@ -1,7 +1,7 @@
 {
   "scanner": "desk/scan.js",
   "version": 2,
-  "scanned_at": "2026-12-03 16:45",
+  "scanned_at": "2026-12-03 17:08",
   "root": ".",
   "root_name": "harness",
   "home_scanned": false,
@@ -295,11 +295,25 @@
       "step": "Check at setup which of these you can reach now; a server that needs sign-in is not a source yet."
     },
     {
+      "feature": "Resume prompts and review links",
+      "drives": "a next-session prompt in each project folder (the newest becomes the project's Resume in a new chat, a first message to copy); review, closeout and resume.open on each record, the files and links one click away",
+      "found": "3 of 3 project folders with a next-session prompt (3 prompts in all); 0 of 0 records with a resume prompt; 0 with review links",
+      "status": "ready",
+      "step": "Nothing: each read copies the newest prompt into the record and links what waits for your review."
+    },
+    {
       "feature": "The vault",
       "drives": "node desk/vault.js writes the same records as an Obsidian vault (default desk/vault/); vault.notes_dir adds the notes your agent keeps",
       "found": "Obsidian: not checked (--no-home); agent memory: none found",
       "status": "needs a step",
       "step": "It needs records first: run /desk, then node desk/vault.js."
+    },
+    {
+      "feature": "The morning run",
+      "drives": "a scheduled job that runs schedule/desk-morning (Task Scheduler on Windows, launchd on macOS, cron on Linux) so the page is fresh and open before you sit down; it falls back to refresh.js when the agent run fails",
+      "found": "not checked (pass --schedulers)",
+      "status": "needs a step",
+      "step": "Say yes at setup and the agent registers schedule/desk-morning.ps1 (the commands are at the top of that file); or run them yourself."
     }
   ],
   "cues": {
@@ -329,7 +343,7 @@
     "dirs_walked": 6,
     "entries_seen": 18,
     "readme_reads": 0,
-    "ms": 50,
+    "ms": 46,
     "truncated": []
   }
 }

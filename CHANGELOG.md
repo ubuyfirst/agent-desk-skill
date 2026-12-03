@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-03
+## 0.2.0 (2026-12-03)
 
 ### Added
 
@@ -17,6 +17,10 @@
 - `desk/vault.js` and `/desk vault`: your projects as an Obsidian vault, filed by area and topic, open and closed apart, with a page per person and ready-made graph maps.
 - A feature readiness table in the setup scan and in `SETUP-NOTES.md`: for each feature, what drives it, whether setup found it, and the one step that turns it on.
 - A left rail that folds away, and that can list your projects by what moved last.
+- Setup's wiring guide: `SETUP-NOTES.md` ends with the steps that turn on every feature not yet on, in order, each with who does it and about how long it takes.
+- Setup checks two more features: resume prompts and review links (your files one click away, a first message ready for the next chat), and the morning run.
+- Setup offers the morning run: say yes and it schedules `schedule/desk-morning` on Windows, macOS or Linux, showing the command first and how to remove it.
+- A new front page: the README opens with what you get and how setup fits the desk to the way you work, and `docs/FEATURES.md` tours the page section by section.
 
 ### Changed
 
@@ -32,6 +36,6 @@
 - Counting threads from another chat app's desktop: that reader depends on one app's local files, so the sessions panel counts Claude Code transcripts, commits and your sessions table only.
 - A schedule for the vault: run `node desk/vault.js` when you want it fresh.
 
-## 2026-11-17
+## 0.1.0 (2026-11-17)
 
 - First public version: render, refresh, setup scan, scrub.

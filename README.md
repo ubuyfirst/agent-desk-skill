@@ -1,35 +1,40 @@
 # The desk
 
-A project board for people who run many projects with an AI coding agent. Type `/desk`, and your agent writes one page on your machine: every project, what you're on today, what changed, and what waits on you.
+One page for everything you work on with an AI coding agent. It shows what you worked on lately and where your sessions went, every project and where it stands, and what waits on you. Each project also has the files you need and a prompt ready to pick it back up.
 
 ![The desk's home page: counts across the top, this week's two, yesterday's sessions by project, and today's dates](docs/screenshot.png)
 
-## Who it's for
+## Made to fit how you already work
 
-The desk is for you if:
+The core is the same for everyone: a record per project, one page, a few scripts. The wiring is yours.
 
-- you keep more projects going than you can hold in your head;
-- an AI coding agent (Claude Code, Codex, Cursor or similar) does much of the work, over many chats;
-- you want one page that shows where each of them stands.
-
-It is an agent skill plus a few Node scripts. The agent reads your project folders and the sources you already use, and writes one small JSON record per project. The scripts draw those records as one HTML file. It runs on your machine and opens in your browser.
+- **Setup reads your folder first and hands you a wiring guide.** The first run looks at how you already work: your status files, next-session prompts, session logs, tracker, calendar, GitHub and scheduled jobs. It tells you which features work today. For each of the rest, it says what that feature runs on and the one step that turns it on. [More below.](#setup-a-light-install-and-a-wiring-guide)
+- **It runs every morning on its own.** Say yes at setup, and it schedules a morning run that refreshes the page and opens it before you sit down.
+- **It works in the editor you already use.** That can be Claude Code in the terminal, VS Code, JetBrains or the desktop app, or Codex, Cursor, or any agent that can follow a `SKILL.md`. The page is one HTML file and the scripts are plain Node, so nothing ties it to one tool. Session counts read Claude Code's transcripts; with another agent they come from your git log and your sessions table.
 
 ## What you get
 
-### Tags on every project
+### A dashboard of your recent work
 
-Each project carries four tags:
+The top of the page shows where your time went and where each thing stands.
 
-- a **priority**: urgent, high, normal or low. Click the flag on the page to change it.
-- a **stage** on your own ladder. The default ladder is Intake → Prototype → Review → Hand off → Build → Done. A project you set aside is parked.
-- a **lane**: the workstream it belongs to, if you use lanes.
-- a **short name** of two to four words, so the list stays easy to scan. The full name stays on the card and the project's page.
+- **Yesterday's sessions**, by project: how many chats, how long, how many commits. A bar shows how heavy the day was, and a mark shows where the project stands. Each project gets one sentence on what got done and what's left. Tabs go back seven days. `desk/sessions.js` counts them with no model. From a transcript it keeps only the times, how often each project's folder is named, and the chat's title, never the text.
+- **This week's two:** the two projects that matter most this week, each with a status: ○ not started, ◔ started, ◑ partly, ◕ done and waiting to be handed off, ➜ handed off, ✓ completed. Last week's two stay beside them with where they ended.
+- **Last 24 hours:** what changed since the last read, project by project.
+- **Active with you:** the projects you're on right now, three at most (you can change the number).
 
-### A record for each project
+### A projects board that keeps things organized
 
-Each project has one JSON record. It holds the goal, the current milestone, where the project stands, a status line of a few words, who has it and what waits on you. The agent keeps the records up to date. They are plain files, so you can open and read them yourself.
+Each project has one record: its goal, the current milestone, where it stands, a few-word status ("Waiting on your layout pick"), who has it, and what waits on you. The agent keeps the records up to date. They are plain JSON files you can open yourself.
 
-Each project also gets its own page on the desk. Press **Resume in a new chat** there, and it copies a first message that puts a fresh chat back where the project left off.
+Every project carries a **priority** (urgent, high, normal, low), a **stage** on your own ladder (the default is Intake → Prototype → Review → Hand off → Build → Done, and a project you set aside is parked), a **lane** for its workstream if you use lanes, and a **short name** so the list stays easy to scan.
+
+Below the top band, the home page ranks what waits on you:
+
+- **Waiting on you:** who waits, since when, and the default (what happens if you say nothing). Whatever blocks someone now comes first, then dates this week, then the oldest.
+- **Close out and hand off:** things one step from done, like a message drafted and not sent, a post or a sign-off.
+- **Check this:** two records that disagree, like two different due dates.
+- **Nothing moving:** stalled projects you can park. Parking one writes a note with the way back in.
 
 ### Views: List, Split and Map
 
@@ -47,38 +52,32 @@ The Projects view shows your projects three ways.
 
 ![The Projects view split: the list on the left, the map on the right](docs/projects-split.png)
 
-### What you're working on today
+### Quick actions
 
-- **This week's two:** the two projects that matter most this week. Each has a status: ○ not started, ◔ started, ◑ partly, ◕ done and waiting to be handed off, ➜ handed off, ✓ completed. At the start of a week, the agent proposes the next two and you confirm them. Last week's two stay on the page with where they ended.
-- **Active with you:** the projects you're on right now. The page shows three at most, and you can change that number.
+You can act from the page without starting a chat:
 
-### What's been recent
+- **Leave a quick update** on any project with its note button, wherever it shows.
+- **Change a priority** with a click on its flag.
+- **Answer what waits on you:** tick **go with that** to take the default, or type your own answer.
+- **Drop anything in the backlog box.** The agent files it against the right project when the fit is plain.
 
-- **Last 24 hours:** what changed since the last read, by project, beside the read time at the top of the page.
-- **Sessions:** yesterday's agent sessions by project: how many chats, how long, and how many commits. `desk/sessions.js` counts them with no model. It reads your git log, your sessions table if you keep one, and your Claude Code transcripts for the folder. From a transcript it keeps only the times, how often each project's folder is named, and the chat's title, never the text. The morning refresh runs it.
+Then press **Copy my answers** and paste the block into your chat. The agent acts on each line and tells you what it did: done, drafted and waiting for your "send it", or not done and why.
 
-### The board: what waits on you
+### Your files one click away, and the next session ready
 
-Below the top band, the desk's home page ranks what waits on you:
+You don't have to open a chat to find a project's files. Each project's page puts them in front of you:
 
-- **Waiting on you:** each row says who waits, since when, and the default (what happens if you say nothing). Rows that block someone now come first, then dates this week, then the oldest.
-- **Close out and hand off:** things one step from done, like a message drafted and not sent, a post or a sign-off.
-- **Check this:** two records that disagree, like two different due dates.
-- **Nothing moving:** stalled projects you can park. Parking one writes a note with the way back in.
+- **Review now:** what waits for your look, one click each. That can be a prototype, a research write-up that needs your notes, or a pull request.
+- **Close out:** what's one step from done and where it goes next, like the hand-off email to send or the assignment to submit.
+- **Resume in a new chat:** a ready first message that puts a fresh chat back where the project left off. Copy it, paste it, and you're working again. The files to open sit beside it.
 
-You answer on the page. Tick **go with that** to take the default, or type your own answer. Then press **Copy my answers** and paste the block into the chat. The agent acts on each line and tells you what it did with each.
-
-### Your projects in Obsidian (optional)
+### Also: your projects in Obsidian
 
 If you use Obsidian, `node desk/vault.js` writes the same records as a vault in `desk/vault/` (or wherever `vault.path` points). You get a page per project filed by area and topic, a page per area, topic and person, a few views (What's next, By person, To review, Handed off, Closed) and a Home page. It rewrites only the files it wrote, so your own notes in the vault stay.
 
-### An assessment of how you work
-
-Before it sets anything up, the first run reads how you work now and tells you which features you can use today. The next section explains it.
-
 For the full tour of the page, see [docs/FEATURES.md](docs/FEATURES.md).
 
-## Light install: it reads how you work first
+## Setup: a light install and a wiring guide
 
 There is no form to fill in. The first time you type `/desk`, the agent looks at the folder you run it in and works out how you already work.
 
@@ -87,13 +86,13 @@ There is no form to fill in. The first time you type `/desk`, the agent looks at
 1. **It scans your folder, read-only.** `desk/scan.js` lists your agent harness (Claude Code, Codex, Cursor and others) with its skills, agents and hooks, and the names of your MCP servers. It finds your project folders, status files, kickoff and resume files, session logs, boards, goals files and git repos. It records names, counts and paths.
 2. **It checks what it can reach now.** A server that is set up but signed out counts as present and not ready.
 3. **It reads the top of a few files**, eight at most, to learn their shape: your instruction file, a few status files, the newest kickoff file and your sessions table.
-4. **It writes `desk/SETUP-NOTES.md`.** The notes say what it found, what kind of user it takes you for (a student, a team lead, a solo developer…) and how the desk will read your work. They have their own **Feature readiness** section with the table.
+4. **It writes `desk/SETUP-NOTES.md`.** The notes say what it found, what kind of user it takes you for (a student, a team lead, a solo developer…) and how the desk will read your work. They have a **Feature readiness** table and end with your **wiring guide**: the steps that turn on everything not yet on, in order, each with who does it and about how long it takes.
 5. **It sends you one message** of up to ten numbered guesses, each with a default. Fix any of them by number, or reply "go". There is no second round of questions.
-6. **It writes a light config** (`desk/desk.config.json`), does the first read and opens the page.
+6. **It writes a light config** (`desk/desk.config.json`), does the first read and opens the page. If you said yes to the morning run, it schedules it then. It shows you the command first and tells you how to remove it.
 
 ### What it never does
 
-- It writes only inside `desk/`. It installs nothing.
+- It writes only inside `desk/`. The one thing it adds outside that folder is the morning run, and only after your yes.
 - The scan never records a token, an environment value or a full command. It opens no network connection.
 - The scan and the notes stay on your machine. The `.gitignore` lines in the quick start keep them out of git.
 
@@ -102,9 +101,9 @@ Two rules hold on every run:
 1. **It only reads your sources.** It never comments, changes a status, commits or pushes on its own.
 2. **Anything that reaches a person waits for you to say "send it".** It shows you the full text and who gets it first. A tick on the page records your decision. Sending still waits for your "send it".
 
-### The readiness table
+### The readiness table and your wiring guide
 
-Each feature runs on something in your setup. The readiness table has one row per feature: projects and their records, priority flags and lanes, the list and its folders, the map, this week's two, Last 24 hours, the sessions panel, the waiting-on-you rows and the vault. Each row says what drives the feature, what the scan found, a status (**on**, **ready**, or **needs a step**) and the one step that turns it on. For example:
+Each feature runs on something in your setup. The readiness table has one row per feature: projects and their records, priority flags and lanes, the list and its folders, the map, this week's two, Last 24 hours, the sessions panel, the waiting-on-you rows, resume prompts and review links, the vault, and the morning run. Each row says what drives the feature, what the scan found, a status (**on**, **ready**, or **needs a step**) and the one step that turns it on. For example:
 
 | Feature | What drives it | What it found | Status | The one step that turns it on |
 |---|---|---|---|---|
@@ -112,7 +111,17 @@ Each feature runs on something in your setup. The readiness table has one row pe
 | Priority flags and lanes | `priority` on each record; `lanes` in the config | no lanes yet | ready | Flags work from the first read. Lanes are optional. |
 | This week's two | a goals file, due dates, the calendar | `goals.md` | ready | Say yes, or swap one, when the first read proposes them. |
 | The sessions panel | your Claude Code transcripts, the git log, a sessions table | a sessions table; no git repo | ready | Nothing. Commits count too once the folder is a git repo. |
+| Resume prompts and review links | a next-session prompt in each project folder | 3 of 3 folders | ready | Nothing: each read turns the newest prompt into **Resume in a new chat**. |
 | The vault | `node desk/vault.js` | Obsidian not found | needs a step | Run `node desk/vault.js` and open `desk/vault/` in Obsidian, if you use it. |
+| The morning run | a scheduled job running `schedule/desk-morning` | no desk job found | needs a step | Say yes at setup and it schedules it. |
+
+The wiring guide puts those steps in order:
+
+```
+1. Say "go" to the steering message (you, a minute). The first read fills the board.
+2. The morning run: say "yes 10" (you, a word; the agent, two minutes).
+3. The vault, if you use Obsidian: run node desk/vault.js after the first read (you, two minutes).
+```
 
 To see a whole first run, look at `example/harness/` (a made-up project) and `example/harness-scan/` (its scan, the notes, the steering message and the config that came out).
 
@@ -173,7 +182,7 @@ desk/vault/
 
 ## Make it run every morning
 
-Have the page refreshed and open on your screen before you sit down. Each script below runs the agent headless, with no chat open. The agent may read, and it may write only inside `desk/`. If the agent run fails, the script falls back to `refresh.js`. The page still opens, with current ages.
+Have the page refreshed and open on your screen before you sit down. Setup offers to schedule this for you; say yes and it does. To do it by hand, each script below runs the agent headless, with no chat open. The agent may read, and it may write only inside `desk/`. If the agent run fails, the script falls back to `refresh.js`. The page still opens, with current ages.
 
 | Where | How |
 |---|---|

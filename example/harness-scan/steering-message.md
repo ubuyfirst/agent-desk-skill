@@ -13,16 +13,16 @@ The one message `/desk setup` sends for the example harness, and a reply. Made u
 > 5. Activity comes from `sessions.md`, which your session gate writes.
 > 6. The capstone's `decisions.md` holds two decisions you owe; they go on the desk with their defaults.
 > 7. Trello: read only (your settings already deny its writes). School calendar: the next five days.
-> 8. GitHub: no repos found, so I'll skip it.
-> 9. At most three active projects; dates as m/d.
-> 10. Suggestion, not done: a close step that turns your SessionEnd markers into ledger rows. Say "yes 10" if you want it.
+> 8. GitHub: no repos found, so I'll skip it. At most three active projects; dates as m/d.
+> 9. Suggestion, not done: a close step that turns your SessionEnd markers into ledger rows. Say "yes 9" if you want it.
+> 10. Suggestion, not done: the morning run, at 6:30 on weekdays, so the page is fresh and open when you sit down. Say "yes 10" and I'll schedule it.
 >
 > Reply with fixes by number, or "go".
 
 ## The user
 
-> 3: use the course ladder for the assignment, it's fine for the others too. go
+> 3: use the course ladder for the assignment, it's fine for the others too. yes 10. go
 
 ## What happens next
 
-The agent sets `stages` to `Reading → Assignment → Draft → Feedback → Submitted` and `closeout_stage` to `Feedback`, keeps every other guess, writes `desk.config.json` (the result is in this folder), creates an empty `desk.json` and `projects/`, suggests the `.gitignore` lines, and goes on to the first fresh read. No second round.
+The agent sets `stages` to `Reading → Assignment → Draft → Feedback → Submitted` and `closeout_stage` to `Feedback`, keeps every other guess, writes `desk.config.json` (the result is in this folder), creates an empty `desk.json` and `projects/`, suggests the `.gitignore` lines, and goes on to the first fresh read. After it, the agent shows the Task Scheduler command for the morning run, runs it, and says how to remove it. No second round.

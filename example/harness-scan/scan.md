@@ -1,6 +1,6 @@
-# Harness scan (2026-12-03 16:45)
+# Harness scan (2026-12-03 17:08)
 
-Read-only inventory by desk/scan.js v2. Root: `harness`. User level: skipped. 6 folders in 50 ms.
+Read-only inventory by desk/scan.js v2. Root: `harness`. User level: skipped. 6 folders in 46 ms.
 
 ## Harness
 - Detected: claude-code
@@ -51,6 +51,8 @@ on: the desk shows it now · ready: what drives it is here, the next read fills 
 | Last 24 hours | last_day and note in desk.json, written by every read: what changed since the read before | no desk.json yet | ready | Nothing: it fills from the second read on. |
 | The sessions panel | sessions.js counts, with no model, the Claude Code transcripts for this folder, the git log and your sessions table; the read writes one sentence per project and day | transcripts not checked (--no-home); git repo at the root: no; sessions table: sessions.md | ready | refresh.js counts them every morning; run node desk/sessions.js to count now. |
 | The waiting-on-you board rows | the read's sources: decision sheets and open-items files in your project folders, your tracker (an MCP server, read only), GitHub pull requests (gh), mail and calendar | decision sheets: 1; open-items files: 0; tracker servers: trello; gh: yes; mail servers: none | ready | Check at setup which of these you can reach now; a server that needs sign-in is not a source yet. |
+| Resume prompts and review links | a next-session prompt in each project folder (the newest becomes the project's Resume in a new chat, a first message to copy); review, closeout and resume.open on each record, the files and links one click away | 3 of 3 project folders with a next-session prompt (3 prompts in all); 0 of 0 records with a resume prompt; 0 with review links | ready | Nothing: each read copies the newest prompt into the record and links what waits for your review. |
 | The vault | node desk/vault.js writes the same records as an Obsidian vault (default desk/vault/); vault.notes_dir adds the notes your agent keeps | Obsidian: not checked (--no-home); agent memory: none found | needs a step | It needs records first: run /desk, then node desk/vault.js. |
+| The morning run | a scheduled job that runs schedule/desk-morning (Task Scheduler on Windows, launchd on macOS, cron on Linux) so the page is fresh and open before you sit down; it falls back to refresh.js when the agent run fails | not checked (pass --schedulers) | needs a step | Say yes at setup and the agent registers schedule/desk-morning.ps1 (the commands are at the top of that file); or run them yourself. |
 
 This file and scan.json stay local. The agent reads them, samples a few files, and writes SETUP-NOTES.md.
