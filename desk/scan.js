@@ -9,6 +9,11 @@
 //   node desk/scan.js --no-home               skip the user level entirely
 //   node desk/scan.js --out some/dir          write scan.json and scan.md there (default: the folder this script sits in)
 //   node desk/scan.js --schedulers            also list scheduled jobs whose names look desk-related (read-only list command)
+//   node desk/scan.js --desk some/dir         the desk's data folder, for the feature readiness table (default: the folder this script sits in)
+//
+// It ends with a feature readiness table: for each desk feature, what drives it, whether the scan found that, and the
+// one step that turns it on. For that it also counts (never reads) this project's recent agent transcripts, looks for
+// an Obsidian install, and reads the desk's own config, board and record keys if they exist.
 //
 // What it records: presence, counts, paths relative to the root (or "~/..." for the user level),
 // skill and agent names with their one-line descriptions, hook EVENT names and the hook's script
@@ -20,13 +25,14 @@ const path = require("path");
 const os = require("os");
 const { spawnSync } = require("child_process");
 
-const VERSION = 1;
+const VERSION = 2;
 const args = process.argv.slice(2);
 const arg = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const ROOT = path.resolve(arg("--root") || process.cwd());
 const NO_HOME = args.includes("--no-home");
 const HOME = NO_HOME ? null : path.resolve(arg("--home") || os.homedir());
 const OUT = path.resolve(arg("--out") || __dirname);
+const DESKDIR = path.resolve(arg("--desk") || __dirname);
 const SCHEDULERS = args.includes("--schedulers");
 
 const LIMITS = { depth: 7, entries: 60000, ms: 12000, projects: 200, skills: 300, agents: 100, headings: 40, desc: 220, list: 60, readme_reads: 400 };
@@ -565,6 +571,93 @@ const lifecycle = {
   memory_files: memory.reduce((n, m) => n + m.files, 0),
 };
 
+// ---------------------------------------------------------------- 8b. feature readiness
+// For each feature of the desk: what drives it, what the scan found, whether it is on, and the one step that turns it on.
+// on: the desk shows it now. ready: what drives it is there; the next read fills it. needs a step: see the step column.
+const deskCfg = readJSON(path.join(DESKDIR, "desk.config.json"));
+const cfgOK = deskCfg && !deskCfg.__unparsed ? deskCfg : null;
+const deskData = readJSON(path.join(DESKDIR, "desk.json"));
+const board = deskData && !deskData.__unparsed ? deskData : null;
+const records = ls(path.join(DESKDIR, "projects")).filter((d) => d.isFile() && /\.json$/i.test(d.name)).map((d) => readJSON(path.join(DESKDIR, "projects", d.name))).filter((r) => r && !r.__unparsed && r.slug);
+const arr = (v) => (Array.isArray(v) ? v : []);
+const cfgApps = cfgOK ? (arr(cfgOK.apps).length ? arr(cfgOK.apps) : arr(cfgOK.areas)) : [];
+const cfgAppsWithModules = cfgApps.filter((a) => a && typeof a === "object" && arr(a.modules).length).length;
+const cfgLanes = cfgOK ? arr(cfgOK.lanes).length : 0;
+const recWith = (k) => records.filter((r) => r[k] != null && r[k] !== "").length;
+// Claude Code keeps a chat's transcript in ~/.claude/projects/<this folder's path, every other character a dash>/. Only file counts and dates are read.
+let transcripts = null;
+if (HOME) {
+  const base = path.join(HOME, ".claude", "projects");
+  const slug = ROOT.replace(/[^A-Za-z0-9]/g, "-").toLowerCase();
+  const dir = ls(base).find((d) => d.isDirectory() && d.name.toLowerCase() === slug);
+  if (dir) {
+    const week = Date.now() - 7 * 86400000;
+    const files = ls(path.join(base, dir.name)).filter((f) => f.isFile() && /\.jsonl$/i.test(f.name));
+    transcripts = { total: files.length, last_7_days: files.filter((f) => { try { return fs.statSync(path.join(base, dir.name, f.name)).mtimeMs >= week; } catch (e) { return false; } }).length };
+  } else transcripts = { total: 0, last_7_days: 0 };
+}
+const sessionsCfg = (cfgOK && cfgOK.sessions) || {};
+if (sessionsCfg.transcripts) transcripts = Object.assign({}, transcripts || {}, { set_in_config: true });
+let obsidian = null;
+if (HOME) {
+  const cands = [process.env.APPDATA && path.join(process.env.APPDATA, "obsidian", "obsidian.json"), path.join(HOME, "Library", "Application Support", "obsidian", "obsidian.json"), path.join(HOME, ".config", "obsidian", "obsidian.json")].filter(Boolean);
+  obsidian = cands.some(isFile) || isDir(path.join(ROOT, ".obsidian"));
+}
+const rootIsRepo = repos.some((r) => r.path === ".");
+const sessionsTable = (cfgOK && cfgOK.lifecycle && cfgOK.lifecycle.sessions_table) || (found.sessions_tables[0] && found.sessions_tables[0].path) || null;
+const byCategory = (c) => [...new Set(mcp.filter((s) => s.category === c && !s.disabled).map((s) => s.name))];
+const trackers = byCategory("tracker"), calendars = byCategory("calendar"), mails = byCategory("mail");
+const deskRel = rel(DESKDIR).startsWith("(outside root)") ? "desk" : rel(DESKDIR);
+const topGroups = [...new Set(projList.filter((p) => !p.part_of).map((p) => p.path.split("/").slice(0, -1).join("/")).filter(Boolean))];
+const R = (feature, drives, foundText, status, step) => ({ feature, drives, found: foundText, status, step: status === "on" ? "" : step });
+const readiness = [
+  R("Projects and their records",
+    `one record per project in ${deskRel}/projects/, written by each read from your project folders (status file, newest kickoff, decision sheets)`,
+    `${records.length} record${records.length === 1 ? "" : "s"} on the desk; ${projList.filter((p) => !p.part_of).length} project folders, ${projList.filter((p) => p.status_file).length} with a status file`,
+    records.length ? "on" : projList.length ? "ready" : "needs a step",
+    projList.length ? "Run /desk: the first read writes a record per project folder." : "Keep one folder per project with a STATUS.md at its top; setup can offer this."),
+  R("Priority flags and lanes",
+    "priority on each record (the read sets it, you change it from the page); lanes in desk.config.json, and lane on each record",
+    `${cfgLanes} lane${cfgLanes === 1 ? "" : "s"} in the config; ${recWith("lane")} of ${records.length} records with a lane; goals or lanes files: ${found.goals.length ? found.goals.slice(0, 3).join(", ") : "none"}`,
+    records.length && cfgLanes && recWith("lane") ? "on" : "ready",
+    cfgLanes ? "The next read gives each record its lane." : found.goals.length ? `Flags work from the first read. For lanes, add "lanes": [{ "code": …, "label": … }] to desk.config.json; ${found.goals[0]} looks like where they come from.` : `Flags work from the first read. Lanes are optional: add "lanes": [{ "code": …, "label": … }] to desk.config.json.`),
+  R("The list and its folders",
+    "apps (or areas) in desk.config.json, each with its modules (topics); area and subarea on each record",
+    `${cfgApps.length} area${cfgApps.length === 1 ? "" : "s"} in the config, ${cfgAppsWithModules} with topics; ${recWith("subarea") + records.filter((r) => r.module && !r.subarea).length} of ${records.length} records with a topic; project folders sit under: ${topGroups.slice(0, 4).join(", ") || "the root"}`,
+    records.length && cfgAppsWithModules ? "on" : "ready",
+    cfgAppsWithModules ? "The next read files each record under its area and topic." : `The list works with one folder per area. For topic folders, name them in desk.config.json: "apps": [{ "name": …, "modules": [ … ] }].`),
+  R("The map",
+    "the same records; a dot's size is your session time on it this week (the sessions panel's counts)",
+    `${records.length} record${records.length === 1 ? "" : "s"}; session counts: ${board && board.auto && board.auto.sessions ? "yes" : "not yet"}`,
+    records.length && board && board.auto && board.auto.sessions ? "on" : "ready",
+    "It draws as soon as there are records; dots get their size once the sessions panel counts."),
+  R("This week's two",
+    "week_two in desk.json, proposed by the read on a new week from your goals, deadlines and calendar; your yes is kept in week_note",
+    `${board && arr(board.week_two).length ? "set" : "not set"}; goals files: ${found.goals.length}; calendar servers: ${calendars.join(", ") || "none"}`,
+    board && arr(board.week_two).length ? "on" : "ready",
+    "Say yes (or swap one) when the read proposes the two."),
+  R("Last 24 hours",
+    "last_day and note in desk.json, written by every read: what changed since the read before",
+    board ? (board.last_day ? "on the board" : board.read_at ? `last read ${board.read_at}` : "no read yet") : "no desk.json yet",
+    board && board.last_day ? "on" : "ready",
+    "Nothing: it fills from the second read on."),
+  R("The sessions panel",
+    `sessions.js counts, with no model, the Claude Code transcripts for this folder, the git log and your sessions table; the read writes one sentence per project and day`,
+    [transcripts == null ? "transcripts not checked (--no-home)" : transcripts.set_in_config ? "transcripts folder set in the config" : `${transcripts.last_7_days} chat${transcripts.last_7_days === 1 ? "" : "s"} in the last 7 days (${transcripts.total} in all)`, `git repo at the root: ${rootIsRepo ? "yes" : "no"}`, `sessions table: ${sessionsTable || "none"}`].join("; "),
+    board && board.auto && board.auto.sessions && arr(board.auto.sessions.days).length ? "on" : (transcripts && (transcripts.last_7_days || transcripts.set_in_config)) || rootIsRepo || sessionsTable ? "ready" : "needs a step",
+    (transcripts && (transcripts.last_7_days || transcripts.set_in_config)) || rootIsRepo || sessionsTable ? "refresh.js counts them every morning; run node desk/sessions.js to count now." : `Work on your projects with Claude Code from this folder (its transcripts are the counts), or set "sessions": { "transcripts": "…" }; commits count too once the folder is a git repo.`),
+  R("The waiting-on-you board rows",
+    "the read's sources: decision sheets and open-items files in your project folders, your tracker (an MCP server, read only), GitHub pull requests (gh), mail and calendar",
+    `decision sheets: ${found.decision_sheets.length}; open-items files: ${found.open_items.length}; tracker servers: ${trackers.join(", ") || "none"}; gh: ${tools.gh ? "yes" : "no"}; mail servers: ${mails.join(", ") || "none"}`,
+    board && arr(board.waiting).length ? "on" : found.decision_sheets.length || found.open_items.length || trackers.length || tools.gh || mails.length ? "ready" : "needs a step",
+    found.decision_sheets.length || found.open_items.length || trackers.length || tools.gh || mails.length ? "Check at setup which of these you can reach now; a server that needs sign-in is not a source yet." : "Keep a \"yours to decide\" file in each project, or connect your tracker's MCP server, read only."),
+  R("The vault",
+    `node desk/vault.js writes the same records as an Obsidian vault (default ${deskRel}/vault/); vault.notes_dir adds the notes your agent keeps`,
+    [`Obsidian: ${obsidian == null ? "not checked (--no-home)" : obsidian ? "installed" : "not found"}`, `agent memory: ${memory.length ? `${memory[0].path} (${memory[0].files} notes)` : "none found"}`].join("; "),
+    isDir(path.join(DESKDIR, (cfgOK && cfgOK.vault && cfgOK.vault.path) || "vault")) ? "on" : records.length ? "ready" : "needs a step",
+    records.length ? `Run node desk/vault.js and open the folder it names as a vault in Obsidian${memory.length ? `; add "vault": { "notes_dir": "${memory[0].path}" } to file the agent's notes beside their projects` : ""}.` : "It needs records first: run /desk, then node desk/vault.js."),
+];
+
 const scan = {
   scanner: "desk/scan.js", version: VERSION, scanned_at: new Date().toISOString().slice(0, 16).replace("T", " "),
   root: ".", root_name: path.basename(ROOT), home_scanned: !!HOME, platform: process.platform,
@@ -590,6 +683,7 @@ const scan = {
   },
   git: { repos: cap(repos, LIMITS.list), tools },
   schedulers,
+  readiness,
   cues: { user_type: cueHits, stages_seen: Object.fromEntries(Object.entries(stagesSeen).sort((a, b) => b[1] - a[1]).slice(0, 20)), project_type_words: Object.fromEntries(Object.entries(typeWords).sort((a, b) => b[1] - a[1])) },
   stats: { projects_total: projList.length, kickoffs_total: found.kickoffs.length, dirs_walked: dirs, entries_seen: entries, readme_reads: readmeReads, ms: Date.now() - t0, truncated },
 };
@@ -642,8 +736,16 @@ const mdOut = [
   `- Stage words in status files: ${Object.entries(scan.cues.stages_seen).slice(0, 10).map(([k, v]) => `${k} ${v}`).join(" · ") || "none"}`,
   `- Project type words: ${Object.entries(scan.cues.project_type_words).slice(0, 10).map(([k, v]) => `${k} ${v}`).join(" · ") || "none"}`,
   "",
+  "## Feature readiness",
+  "",
+  "on: the desk shows it now · ready: what drives it is here, the next read fills it · needs a step: see the last column. The agent copies this table into SETUP-NOTES.md and corrects it with what it can reach at runtime.",
+  "",
+  "| Feature | What drives it | What the scan found | Status | The one step that turns it on |",
+  "|---|---|---|---|---|",
+  ...readiness.map((r) => `| ${[r.feature, r.drives, r.found, r.status, r.step || "nothing"].map((c) => String(c).replace(/\|/g, "/").replace(/\r?\n/g, " ")).join(" | ")} |`),
+  "",
   "This file and scan.json stay local. The agent reads them, samples a few files, and writes SETUP-NOTES.md.",
   "",
 ].join("\n");
 fs.writeFileSync(path.join(OUT, "scan.md"), mdOut);
-console.log(`scan written: ${rel(path.join(OUT, "scan.json"))} (${scan.stats.ms} ms, ${projList.length} project folders, ${n(skills)} skills, ${n(mcp)} MCP servers, ${hooks.length} hooks)`);
+console.log(`scan written: ${rel(path.join(OUT, "scan.json"))} (${scan.stats.ms} ms, ${projList.length} project folders, ${n(skills)} skills, ${n(mcp)} MCP servers, ${hooks.length} hooks; features on ${readiness.filter((r) => r.status === "on").length}, ready ${readiness.filter((r) => r.status === "ready").length}, needing a step ${readiness.filter((r) => r.status === "needs a step").length})`);

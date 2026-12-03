@@ -3,18 +3,34 @@
   "owner": "you",
   "command": "/desk",
   "today": "2026-03-11",
-  "profile": { "user_type": "student", "project_types": ["capstone", "assignment", "club site", "side app", "lab reading"], "notes": "" },
+  "profile": { "user_type": "student", "project_types": ["capstone", "assignment", "club site", "club event", "side app", "lab reading"], "notes": "" },
   "stages": ["Intake", "Prototype", "Review", "Hand off", "Build", "Done"],
   "closeout_stage": "Hand off",
-  "areas": ["School", "Club", "Side projects", "Research"],
+  "review_stages": ["Review"],
+  "apps": [
+    { "name": "School", "modules": ["Capstone", "Coursework"] },
+    { "name": "Club", "modules": ["Website", "Events"] },
+    { "name": "Side projects", "modules": ["Apps", "Portfolio"] },
+    { "name": "Research", "modules": ["Reading"] }
+  ],
+  "lanes": [
+    { "code": "grades", "label": "Grades" },
+    { "code": "club", "label": "Club duties" },
+    { "code": "portfolio", "label": "Portfolio" }
+  ],
   "max_active": 3,
   "date_style": "m/d",
   "tracker_label": "Card",
-  "labels": { "area": "Area", "subarea": "Topic" },
+  "labels": { "area": "Area", "subarea": "Topic", "lane": "Lane" },
   "github": { "repos": [], "people": {} },
+  "lifecycle": { "status_file_names": ["STATUS.md"], "sessions_table": "sessions.md" },
+  "sessions": { "count": false },
   "sources": [
     { "kind": "local", "path": "projects/", "read": "each project's STATUS.md and its newest decision doc" },
     { "kind": "github", "repos": ["example-student/study-room-finder", "example-student/budget-tracker"], "read": "open pull requests and issues assigned to me" },
     { "kind": "calendar", "via": "calendar MCP", "read": "the next five days" }
-  ]
+  ],
+  "_notes": {
+    "sessions": "The example's session counts are made up and frozen in desk.json, so counting is off here. In your own desk leave sessions.count out: it is on by default."
+  }
 }

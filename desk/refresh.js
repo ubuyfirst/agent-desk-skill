@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // The desk's morning check. No model, no judgment: it updates the mechanical facts in desk.json
 // (the state of each pull request the desk names, and feature pull requests merged in the last 7 days),
-// then runs render.js so every age on the page is counted from today.
+// then runs sessions.js (the counts behind the sessions panel) and render.js, so every age on the page is counted from today.
 // It never touches the ranked list or anything the agent wrote.
 //
 //   node desk/refresh.js                  data folder = the folder this script sits in
 //   node desk/refresh.js --data my-desk
-//   node desk/refresh.js --offline        skip GitHub, just re-render (ages move on by a day)
+//   node desk/refresh.js --offline        skip GitHub, just count the sessions and re-render (ages move on by a day)
+//   node desk/refresh.js --no-sessions    skip the session counts ("sessions": { "count": false } in the config does the same)
 //
 // GitHub is optional. Without the gh CLI (or without `gh auth login`), it says so in the log and still renders.
 // Settings in <data>/desk.config.json, key "github": { "repos": ["owner/name"], "people": { "login": "Name" }, "feature_pattern": "^\\s*feat[(:!]" }
@@ -99,6 +100,11 @@ if (args.includes("--offline")) {
 }
 
 fs.writeFileSync(DATA, JSON.stringify(desk, null, 2) + "\n");
+// The counts behind the sessions panel (no model): chats, time in session and commits per day and project. sessions.js writes only auto.sessions.
+if (!args.includes("--no-sessions")) {
+  const sc = spawnSync(process.execPath, [path.join(__dirname, "sessions.js"), "--data", DIR], { encoding: "utf8" });
+  log(sc.status === 0 ? (sc.stdout || "").trim() : `session counts failed: ${(sc.stderr || sc.stdout || "").trim().split("\n")[0]}`);
+}
 const r = spawnSync(process.execPath, [path.join(__dirname, "render.js"), "--data", DIR], { encoding: "utf8" });
 log(r.status === 0 ? (r.stdout || "").trim() : `render failed: ${(r.stderr || r.stdout || "").trim()}`);
 process.exit(r.status === 0 ? 0 : 1);

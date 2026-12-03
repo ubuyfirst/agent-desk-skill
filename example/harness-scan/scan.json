@@ -1,7 +1,7 @@
 {
   "scanner": "desk/scan.js",
-  "version": 1,
-  "scanned_at": "2026-11-17 15:37",
+  "version": 2,
+  "scanned_at": "2026-12-03 16:45",
   "root": ".",
   "root_name": "harness",
   "home_scanned": false,
@@ -237,6 +237,71 @@
     }
   },
   "schedulers": null,
+  "readiness": [
+    {
+      "feature": "Projects and their records",
+      "drives": "one record per project in desk/projects/, written by each read from your project folders (status file, newest kickoff, decision sheets)",
+      "found": "0 records on the desk; 3 project folders, 3 with a status file",
+      "status": "ready",
+      "step": "Run /desk: the first read writes a record per project folder."
+    },
+    {
+      "feature": "Priority flags and lanes",
+      "drives": "priority on each record (the read sets it, you change it from the page); lanes in desk.config.json, and lane on each record",
+      "found": "0 lanes in the config; 0 of 0 records with a lane; goals or lanes files: goals.md",
+      "status": "ready",
+      "step": "Flags work from the first read. For lanes, add \"lanes\": [{ \"code\": …, \"label\": … }] to desk.config.json; goals.md looks like where they come from."
+    },
+    {
+      "feature": "The list and its folders",
+      "drives": "apps (or areas) in desk.config.json, each with its modules (topics); area and subarea on each record",
+      "found": "0 areas in the config, 0 with topics; 0 of 0 records with a topic; project folders sit under: projects",
+      "status": "ready",
+      "step": "The list works with one folder per area. For topic folders, name them in desk.config.json: \"apps\": [{ \"name\": …, \"modules\": [ … ] }]."
+    },
+    {
+      "feature": "The map",
+      "drives": "the same records; a dot's size is your session time on it this week (the sessions panel's counts)",
+      "found": "0 records; session counts: not yet",
+      "status": "ready",
+      "step": "It draws as soon as there are records; dots get their size once the sessions panel counts."
+    },
+    {
+      "feature": "This week's two",
+      "drives": "week_two in desk.json, proposed by the read on a new week from your goals, deadlines and calendar; your yes is kept in week_note",
+      "found": "not set; goals files: 1; calendar servers: school-calendar",
+      "status": "ready",
+      "step": "Say yes (or swap one) when the read proposes the two."
+    },
+    {
+      "feature": "Last 24 hours",
+      "drives": "last_day and note in desk.json, written by every read: what changed since the read before",
+      "found": "no desk.json yet",
+      "status": "ready",
+      "step": "Nothing: it fills from the second read on."
+    },
+    {
+      "feature": "The sessions panel",
+      "drives": "sessions.js counts, with no model, the Claude Code transcripts for this folder, the git log and your sessions table; the read writes one sentence per project and day",
+      "found": "transcripts not checked (--no-home); git repo at the root: no; sessions table: sessions.md",
+      "status": "ready",
+      "step": "refresh.js counts them every morning; run node desk/sessions.js to count now."
+    },
+    {
+      "feature": "The waiting-on-you board rows",
+      "drives": "the read's sources: decision sheets and open-items files in your project folders, your tracker (an MCP server, read only), GitHub pull requests (gh), mail and calendar",
+      "found": "decision sheets: 1; open-items files: 0; tracker servers: trello; gh: yes; mail servers: none",
+      "status": "ready",
+      "step": "Check at setup which of these you can reach now; a server that needs sign-in is not a source yet."
+    },
+    {
+      "feature": "The vault",
+      "drives": "node desk/vault.js writes the same records as an Obsidian vault (default desk/vault/); vault.notes_dir adds the notes your agent keeps",
+      "found": "Obsidian: not checked (--no-home); agent memory: none found",
+      "status": "needs a step",
+      "step": "It needs records first: run /desk, then node desk/vault.js."
+    }
+  ],
   "cues": {
     "user_type": {
       "student": {
@@ -264,7 +329,7 @@
     "dirs_walked": 6,
     "entries_seen": 18,
     "readme_reads": 0,
-    "ms": 48,
+    "ms": 50,
     "truncated": []
   }
 }

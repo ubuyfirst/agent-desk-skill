@@ -12,9 +12,16 @@
   "stages": ["Intake", "Prototype", "Review", "Hand off", "Build", "Done"],
   "stage_short": {},
   "closeout_stage": "Hand off",
+  "review_stages": ["Review"],
 
-  "areas": ["School", "Club", "Side projects", "Work"],
-  "labels": { "area": "Area", "subarea": "Topic" },
+  "apps": [
+    { "name": "School", "modules": ["Capstone", "Coursework"] },
+    { "name": "Club", "modules": [] },
+    { "name": "Side projects", "modules": [] },
+    { "name": "Work", "modules": [] }
+  ],
+  "lanes": [],
+  "labels": { "area": "Area", "subarea": "Topic", "lane": "Lane" },
 
   "max_active": 3,
   "date_style": "m/d",
@@ -38,6 +45,15 @@
     "session_end": "a SessionEnd hook drops a marker; no close step yet"
   },
 
+  "sessions": {
+    "gap_minutes": 15,
+    "shared_logs": []
+  },
+
+  "vault": {
+    "path": "vault"
+  },
+
   "sources": [
     { "kind": "local", "path": "projects/", "read": "each project folder's STATUS.md or README, its newest decision docs, and git log since the last read" },
     { "kind": "github", "repos": ["your-name/your-repo"], "read": "open pull requests, reviews requested from me, issues assigned to me" },
@@ -48,12 +64,18 @@
   "_notes": {
     "stages": "Any ladder, any length. A course ladder: [\"Reading\", \"Assignment\", \"Draft\", \"Feedback\", \"Submitted\"]",
     "closeout_stage": "The stage that means one step from done; those projects sort first in Close out and hand off.",
+    "review_stages": "The stages that mean a version waits for your review: the count strip's 'to review' and the list's review chip. Leave it out and any stage named like Review, Walk, Feedback or Check counts.",
+    "apps": "Your areas (products, courses, clients) in the order the left rail and the project list show them. modules are the topics under an area; a topic folder shows only where an area has more than one. A record's area and subarea name them. A plain list of names, [\"School\", \"Club\"], works too (the older key areas still does).",
+    "lanes": "Optional workstreams that cut across areas, like [{ \"code\": \"grades\", \"label\": \"Grades\" }, { \"code\": \"club\", \"label\": \"Club duties\" }]. A record's lane holds a code. With no lanes the page hides every lane control.",
+    "labels": "The words the page uses for the area, the topic and the lane, and any section title (today, week, waiting, sessions, last24 and so on).",
     "date_style": "m/d, d/m or iso",
     "tracker_label": "The word shown before a task id on a project page, like Task, Card or Issue.",
     "page": "Where index.html is written, relative to the data folder. Record hrefs are relative to this page.",
     "github": "Used only by refresh.js. repos like [\"your-name/your-repo\"]; people maps a GitHub login to a first name, like {\"octo-login\": \"Sam\"}. Delete it, or leave repos empty, if you have no GitHub. refresh.js --offline also skips it.",
     "profile": "Optional, set by setup. user_type: student, instructor, founder / lead / PM, solo developer, researcher or client work. project_types: the kinds of project you run. notes: one line the agent keeps in mind.",
-    "lifecycle": "Optional, set by setup. status_file_names: where a project's status block lives. kickoffs_glob: resume prompts, the newest is where a project left off. sessions_table: a table of sessions, read for activity. session_end: one line on what your end-of-session hook or close step writes.",
+    "lifecycle": "Optional, set by setup. status_file_names: where a project's status block lives. kickoffs_glob: resume prompts, the newest is where a project left off. sessions_table: a table of sessions, read for activity and by sessions.js. session_end: one line on what your end-of-session hook or close step writes.",
+    "sessions": "Optional, for sessions.js (the sessions panel's counts). count: false turns it off. root: the project folder (default: the data folder's parent). transcripts: where the chat transcripts are (default: Claude Code's folder for the root). gap_minutes: a longer pause is not session time. days: how many days back (7). min_mentions: how often a chat must name a project's folder to count for it (3). shared_logs: files every session appends to; a commit of only these counts for no project. skip_commits: a pattern for commit subjects to leave out. unattended: a pattern for the first message of a scheduled run.",
+    "vault": "Optional, for vault.js. path: where the Obsidian vault goes (default vault/ in the data folder; ~ works). notes_dir: a folder of notes your agent keeps, copied beside their projects. notes_map: note file name -> project slug, or -> { \"area\": ..., \"topic\": ... }.",
     "sources": "Read by the agent, not by the scripts. Delete the ones you do not use. Every read is read-only. kind: local, github, tracker, calendar, mail, meetings, board or goals. via: the MCP server's name. access: read, read-only by policy, or not authorized (setup fills it).",
     "today": "Optional, YYYY-MM-DD: freezes the page's idea of today (the example uses it so its ages never drift)."
   }

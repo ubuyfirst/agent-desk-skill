@@ -1,6 +1,65 @@
 {
   "read_at": "2026-03-11 07:45",
   "note": "Example desk. Every person, repo and project here is made up. Read from the projects/ folders, GitHub and the calendar.",
+  "last_day": {
+    "window": "Tue 3/10 07:45 to Wed 3/11 07:45",
+    "headline": "1 closed · 3 new · 1 to send",
+    "items": [
+      { "slug": "capstone-study-rooms", "project": "Study-room finder", "bullets": ["New: prototype v2 polished, both layouts side by side for your pick.", "New: the demo script and the sprint 2 notes are drafted.", "Check: the syllabus and the team board disagree on the demo date."] },
+      { "slug": "ds-assignment-4", "project": "DS assignment 4", "bullets": ["Closed: insert and lookup pass the provided tests.", "New: Nina asked whether your test file can be shared with the class."] },
+      { "slug": "robotics-club-site", "project": "Club website", "bullets": ["To send: the hand-off email to Ben is drafted, not sent."] },
+      { "slug": "budget-app", "project": "Budget tracker", "bullets": ["Theo pushed a fix to the CSV export pull request."] }
+    ]
+  },
+  "sessions": [
+    {
+      "day": "2026-03-10",
+      "items": [
+        { "slug": "capstone-study-rooms", "project": "Study-room finder", "status": "partly", "summary": "A heavy build day on the study-room finder: prototype v2 polished with both layouts side by side and the demo script drafted, ready for your layout pick.", "left": "Your map-or-list decision; then Sam and Maya build the room screen.", "lines": [
+          { "when": "14:05", "line": "Polished prototype v2: both layouts side by side, room data from Maya's import." },
+          { "when": "19:30", "line": "Drafted the demo script and the sprint 2 notes for the team channel." },
+          { "when": "22:10", "line": "Fixed the room filter and wrote the decision doc's two questions with defaults." }
+        ] },
+        { "slug": "ds-assignment-4", "project": "DS assignment 4", "status": "started", "summary": "A steady session on assignment 4: insert and lookup written and passing the provided tests, with the plan for delete and resize set down.", "left": "Write delete and resize, then run the full test file before Friday.", "lines": [
+          { "when": "20:30", "line": "Insert and lookup written; the provided tests pass for both." },
+          { "when": "21:40", "line": "Planned delete and resize, with the edge cases the TA listed." }
+        ] },
+        { "slug": "robotics-club-site", "project": "Club website", "status": "done, to hand off", "summary": "One light pass on the club website: the launch checklist finished and the hand-off email to Ben drafted, not sent.", "left": "Send Ben the hand-off email, once you have read it.", "lines": [
+          { "when": "21:15", "line": "Finished the launch checklist and drafted the hand-off email to Ben." }
+        ] },
+        { "slug": "budget-app", "project": "Budget tracker", "status": "handed off", "summary": "One light pass on the budget tracker: Theo's CSV export pull request read, with two questions noted for the review.", "left": "Your review of Theo's pull request.", "lines": [
+          { "when": "18:10", "line": "Read Theo's pull request; two questions noted for the review." }
+        ] }
+      ]
+    },
+    {
+      "day": "2026-03-09",
+      "items": [
+        { "slug": "capstone-study-rooms", "project": "Study-room finder", "status": "started", "summary": "A steady day on the study-room finder: prototype v2 built with both layouts, and Maya's room import wired in for the demo.", "left": "Polish v2 and write the decision doc.", "lines": [
+          { "when": "16:20", "line": "Built prototype v2 with the map and the list as two layouts." },
+          { "when": "18:10", "line": "Wired in Maya's room import; the data is a week old." }
+        ] },
+        { "slug": "ds-assignment-4", "project": "DS assignment 4", "status": "started", "summary": "A steady start on assignment 4: the plan written and the heap's insert sketched.", "left": "Write insert and lookup.", "lines": [
+          { "when": "20:05", "line": "Wrote the plan and sketched insert." }
+        ] },
+        { "slug": "club-build-night", "project": "Spring build night", "status": "started", "summary": "One light planning pass on the spring build night: a one-page plan with the kit count and a draft sign-up form.", "left": "Book the room, and answer Leo on the cap.", "lines": [
+          { "when": "12:30", "line": "Wrote the one-page plan and a draft sign-up form." }
+        ] }
+      ]
+    },
+    {
+      "day": "2026-03-06",
+      "items": [
+        { "slug": "robotics-club-site", "project": "Club website", "status": "partly", "summary": "A steady build of the club website's events page, with the launch checklist started and admin accounts made for Ben.", "left": "Finish the checklist and draft the hand-off.", "lines": [
+          { "when": "15:00", "line": "Built the events page from the club's calendar export." },
+          { "when": "17:10", "line": "Started the launch checklist; made Ben's admin account." }
+        ] },
+        { "slug": "stats-lab-report", "project": "Stats lab report", "status": "completed", "summary": "One light pass to finish the statistics lab report: the last chart fixed and the report submitted on the course site.", "left": "Nothing; it is submitted.", "lines": [
+          { "when": "10:40", "line": "Fixed the last chart's labels and submitted the report." }
+        ] }
+      ]
+    }
+  ],
   "today": [
     { "when": "Wed 3/11 14:00", "what": "Capstone stand-up", "who": "Sam, Maya" },
     { "when": "Thu 3/12 10:00", "what": "TA office hours: assignment 4 questions", "who": "Nina" },
@@ -52,6 +111,34 @@
   ],
   "auto": {
     "refreshed_at": "2026-03-11 05:30",
+    "sessions": {
+      "built_at": "2026-03-11 07:40",
+      "gap_minutes": 15,
+      "days": [
+        { "day": "2026-03-11", "projects": [
+          { "slug": "capstone-study-rooms", "chats": 1, "minutes": 25, "commits": 0, "rows": 1, "first": "07:10", "last": "07:35", "rung": "Review", "titles": ["Rehearse the capstone demo"] }
+        ], "other": null },
+        { "day": "2026-03-10", "projects": [
+          { "slug": "capstone-study-rooms", "chats": 3, "minutes": 195, "commits": 4, "rows": 3, "first": "14:05", "last": "22:40", "rung": "Review", "titles": ["Polish prototype v2", "Demo script and sprint notes", "Room filter fix"] },
+          { "slug": "ds-assignment-4", "chats": 2, "minutes": 95, "commits": 2, "rows": 2, "first": "20:30", "last": "22:15", "rung": "Prototype", "titles": ["Heap insert and lookup", "Plan delete and resize"] },
+          { "slug": "robotics-club-site", "chats": 1, "minutes": 35, "commits": 1, "rows": 1, "first": "21:15", "last": "21:50", "rung": "Hand off", "titles": ["Club site launch checklist"] },
+          { "slug": "budget-app", "chats": 1, "minutes": 20, "commits": 0, "rows": 1, "first": "18:10", "last": "18:30", "rung": "Build", "titles": ["Read the CSV export pull request"] }
+        ], "other": { "slug": null, "chats": 1, "minutes": 12, "commits": 0, "rows": 0, "first": "09:05", "last": "09:17", "rung": null, "titles": ["Set up a new laptop"] } },
+        { "day": "2026-03-09", "projects": [
+          { "slug": "capstone-study-rooms", "chats": 2, "minutes": 150, "commits": 3, "rows": 2, "first": "16:20", "last": "19:05", "rung": "Prototype", "titles": ["Build prototype v2"] },
+          { "slug": "ds-assignment-4", "chats": 1, "minutes": 50, "commits": 1, "rows": 1, "first": "20:05", "last": "20:55", "rung": "Prototype", "titles": ["Assignment 4 plan"] },
+          { "slug": "club-build-night", "chats": 1, "minutes": 30, "commits": 0, "rows": 1, "first": "12:30", "last": "13:00", "rung": "Intake", "titles": ["Build night plan"] }
+        ], "other": null },
+        { "day": "2026-03-06", "projects": [
+          { "slug": "robotics-club-site", "chats": 2, "minutes": 110, "commits": 3, "rows": 2, "first": "15:00", "last": "17:40", "rung": "Hand off", "titles": ["Events page", "Launch checklist"] },
+          { "slug": "stats-lab-report", "chats": 1, "minutes": 40, "commits": 1, "rows": 1, "first": "10:40", "last": "11:20", "rung": "Done", "titles": ["Finish lab report 2"] }
+        ], "other": null },
+        { "day": "2026-03-05", "projects": [
+          { "slug": "budget-app", "chats": 1, "minutes": 60, "commits": 0, "rows": 1, "first": "19:00", "last": "20:00", "rung": "Build", "titles": ["CSV export spec walk-through"] },
+          { "slug": "capstone-study-rooms", "chats": 1, "minutes": 45, "commits": 1, "rows": 1, "first": "15:30", "last": "16:15", "rung": "Prototype", "titles": ["Room data import review"] }
+        ], "other": null }
+      ]
+    },
     "features": {
       "window": "since 2026-03-04",
       "merged_total": 3,

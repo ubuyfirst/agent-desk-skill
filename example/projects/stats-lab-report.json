@@ -1,0 +1,59 @@
+{
+  "slug": "stats-lab-report",
+  "name": "Statistics: lab report 2",
+  "alias": "Stats lab report",
+  "area": "School",
+  "subarea": "Coursework",
+  "lane": "grades",
+  "initiative": "Intro statistics",
+  "scope": "A four-page report on the class survey data: one hypothesis test and two charts.",
+  "goal": "Submit on time with every chart labelled.",
+  "milestone": {
+    "what": "Submitted on the course site",
+    "due": "2026-03-06",
+    "on": "you",
+    "note": null
+  },
+  "stage": "Done",
+  "state": "done",
+  "status_line": "Submitted 3/6",
+  "stage_evidence": "submission receipt 3/6",
+  "priority": "low",
+  "priority_why": "Submitted.",
+  "opened": "2026-02-23",
+  "last_activity": "2026-03-06",
+  "people": [],
+  "folder": "projects/stats-lab-report/",
+  "task": null,
+  "parts": [],
+  "stands": [
+    "Submitted 3/6 on the course site.",
+    "Grades come back in about two weeks.",
+    "Nothing is left to do."
+  ],
+  "who_has": "Nobody: it is submitted.",
+  "asking": [],
+  "calls": [],
+  "closeout": [],
+  "pending": [],
+  "changed": [
+    "Submitted 3/6."
+  ],
+  "review": [],
+  "links": {
+    "repo": null,
+    "branch": null,
+    "next_doc": null,
+    "other": []
+  },
+  "resume": {
+    "minutes": null,
+    "steps": [],
+    "open": [],
+    "kickoff": null
+  },
+  "notes": [],
+  "sources": [
+    "projects/stats-lab-report/STATUS.md"
+  ]
+}

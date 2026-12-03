@@ -1,6 +1,6 @@
-# Harness scan (2026-11-17 15:37)
+# Harness scan (2026-12-03 16:45)
 
-Read-only inventory by desk/scan.js v1. Root: `harness`. User level: skipped. 6 folders in 48 ms.
+Read-only inventory by desk/scan.js v2. Root: `harness`. User level: skipped. 6 folders in 50 ms.
 
 ## Harness
 - Detected: claude-code
@@ -36,5 +36,21 @@ Read-only inventory by desk/scan.js v1. Root: `harness`. User level: skipped. 6 
 - User type signals: student 2
 - Stage words in status files: Prototype 1 · Assignment 1 · Hand off 1
 - Project type words: capstone 1 · assignment 1 · site 1
+
+## Feature readiness
+
+on: the desk shows it now · ready: what drives it is here, the next read fills it · needs a step: see the last column. The agent copies this table into SETUP-NOTES.md and corrects it with what it can reach at runtime.
+
+| Feature | What drives it | What the scan found | Status | The one step that turns it on |
+|---|---|---|---|---|
+| Projects and their records | one record per project in desk/projects/, written by each read from your project folders (status file, newest kickoff, decision sheets) | 0 records on the desk; 3 project folders, 3 with a status file | ready | Run /desk: the first read writes a record per project folder. |
+| Priority flags and lanes | priority on each record (the read sets it, you change it from the page); lanes in desk.config.json, and lane on each record | 0 lanes in the config; 0 of 0 records with a lane; goals or lanes files: goals.md | ready | Flags work from the first read. For lanes, add "lanes": [{ "code": …, "label": … }] to desk.config.json; goals.md looks like where they come from. |
+| The list and its folders | apps (or areas) in desk.config.json, each with its modules (topics); area and subarea on each record | 0 areas in the config, 0 with topics; 0 of 0 records with a topic; project folders sit under: projects | ready | The list works with one folder per area. For topic folders, name them in desk.config.json: "apps": [{ "name": …, "modules": [ … ] }]. |
+| The map | the same records; a dot's size is your session time on it this week (the sessions panel's counts) | 0 records; session counts: not yet | ready | It draws as soon as there are records; dots get their size once the sessions panel counts. |
+| This week's two | week_two in desk.json, proposed by the read on a new week from your goals, deadlines and calendar; your yes is kept in week_note | not set; goals files: 1; calendar servers: school-calendar | ready | Say yes (or swap one) when the read proposes the two. |
+| Last 24 hours | last_day and note in desk.json, written by every read: what changed since the read before | no desk.json yet | ready | Nothing: it fills from the second read on. |
+| The sessions panel | sessions.js counts, with no model, the Claude Code transcripts for this folder, the git log and your sessions table; the read writes one sentence per project and day | transcripts not checked (--no-home); git repo at the root: no; sessions table: sessions.md | ready | refresh.js counts them every morning; run node desk/sessions.js to count now. |
+| The waiting-on-you board rows | the read's sources: decision sheets and open-items files in your project folders, your tracker (an MCP server, read only), GitHub pull requests (gh), mail and calendar | decision sheets: 1; open-items files: 0; tracker servers: trello; gh: yes; mail servers: none | ready | Check at setup which of these you can reach now; a server that needs sign-in is not a source yet. |
+| The vault | node desk/vault.js writes the same records as an Obsidian vault (default desk/vault/); vault.notes_dir adds the notes your agent keeps | Obsidian: not checked (--no-home); agent memory: none found | needs a step | It needs records first: run /desk, then node desk/vault.js. |
 
 This file and scan.json stay local. The agent reads them, samples a few files, and writes SETUP-NOTES.md.

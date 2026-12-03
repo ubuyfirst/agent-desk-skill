@@ -20,13 +20,15 @@ log() { echo "$(date '+%Y-%m-%d %H:%M') $*" >> "$LOG"; }
 
 cd "$PROJECT" || exit 1
 log "morning run started"
+# The session counts first (no model), so the read can write yesterday's sessions panel from them.
+log "session counts: $(node "$DESK/sessions.js" --data "$DESK" 2>&1 | tail -n 1)"
 ok=0
 if command -v claude >/dev/null 2>&1; then
   PROMPT="Started by the scheduled job at $(date '+%Y-%m-%d %H:%M').
 $(cat "$HERE/morning-prompt.md" 2>/dev/null || echo 'Do the desk fresh read, unattended, read-only outside the desk folder. Send nothing.')"
   # Add your own read-only MCP tools to this list (tracker, calendar).
   ALLOWED=(Read Glob Grep Agent Task TodoWrite "Edit($DESK_DIR/**)" "Write($DESK_DIR/**)" \
-    "Bash(node $DESK_DIR/refresh.js:*)" "Bash(node $DESK_DIR/render.js:*)" \
+    "Bash(node $DESK_DIR/refresh.js:*)" "Bash(node $DESK_DIR/render.js:*)" "Bash(node $DESK_DIR/sessions.js:*)" \
     "Bash(gh pr view:*)" "Bash(gh pr list:*)" "Bash(gh issue list:*)" "Bash(git log:*)" "Bash(git status:*)" "Bash(date:*)")
   TO=""; command -v timeout >/dev/null 2>&1 && TO="timeout $((LIMIT_MIN * 60))"
   if echo "$PROMPT" | $TO claude -p --permission-mode dontAsk --output-format text --allowedTools "${ALLOWED[@]}" >> "$LOG" 2>&1; then

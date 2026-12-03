@@ -1,0 +1,61 @@
+{
+  "slug": "portfolio-site",
+  "name": "Personal portfolio site",
+  "alias": "Portfolio site",
+  "area": "Side projects",
+  "subarea": "Portfolio",
+  "lane": "portfolio",
+  "initiative": null,
+  "scope": "A one-page site with three projects, a short about section and a link to the résumé.",
+  "goal": "Live before summer internship applications open.",
+  "milestone": {
+    "what": "Pick a template and write the about section",
+    "due": null,
+    "on": "you",
+    "note": "Parked until the semester ends."
+  },
+  "stage": "Prototype",
+  "state": "parked",
+  "status_line": "Parked until May",
+  "stage_evidence": "a first draft from 2/14; park note written 2/20",
+  "priority": "low",
+  "priority_why": "Parked on purpose.",
+  "opened": "2026-02-01",
+  "last_activity": "2026-02-14",
+  "people": [],
+  "folder": "projects/portfolio-site/",
+  "task": null,
+  "parts": [],
+  "stands": [
+    "A rough first draft with placeholder text.",
+    "Parked on 2/20 to make room for the capstone.",
+    "The park note lists the three projects to show."
+  ],
+  "who_has": "You, when you pick it back up.",
+  "asking": [],
+  "calls": [],
+  "closeout": [],
+  "pending": [],
+  "changed": [],
+  "review": [],
+  "links": {
+    "repo": null,
+    "branch": null,
+    "next_doc": null,
+    "other": []
+  },
+  "resume": {
+    "minutes": "15",
+    "steps": [
+      "Read the park note.",
+      "Pick one of the two templates.",
+      "Write the about section."
+    ],
+    "open": [],
+    "kickoff": "Resume the portfolio site. Read projects/portfolio-site/STATUS.md and the park note in it. On your first turn, give me where it stands in five lines and the first thing to do."
+  },
+  "notes": [],
+  "sources": [
+    "projects/portfolio-site/STATUS.md"
+  ]
+}

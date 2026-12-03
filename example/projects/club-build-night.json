@@ -1,0 +1,80 @@
+{
+  "slug": "club-build-night",
+  "name": "Robotics club: spring build night",
+  "alias": "Spring build night",
+  "area": "Club",
+  "subarea": "Events",
+  "lane": "club",
+  "initiative": "Spring term events",
+  "scope": "One evening in April where new members build a line-following robot in teams of three, with kits the club already owns.",
+  "goal": "Twenty new members finish a working robot, and half of them join a project team.",
+  "milestone": {
+    "what": "Book the room and confirm the kit count",
+    "due": "2026-03-20",
+    "on": "you",
+    "note": "Ben has the kit list; the room booking needs a club officer."
+  },
+  "stage": "Intake",
+  "state": "active",
+  "status_line": "Room to book",
+  "stage_evidence": "one-page plan drafted 3/9; nothing booked yet",
+  "priority": "normal",
+  "priority_why": "The date is a month out and nobody is blocked yet.",
+  "opened": "2026-03-02",
+  "last_activity": "2026-03-09",
+  "people": [
+    "Ben",
+    "Leo"
+  ],
+  "folder": "projects/club-build-night/",
+  "task": null,
+  "parts": [],
+  "stands": [
+    "A one-page plan: seven teams of three, two hours, pizza at the break.",
+    "The kit count is from last year's list; Ben is checking the batteries.",
+    "No room is booked yet."
+  ],
+  "who_has": "You, until the room is booked; then Leo runs the sign-ups.",
+  "asking": [
+    {
+      "who": "Leo",
+      "what": "asked how many sign-up spots to open",
+      "since": "2026-03-09"
+    }
+  ],
+  "calls": [
+    {
+      "lead": "Club · build night · Leo opens sign-ups once you answer",
+      "call": "Do we cap the build night at 20 people or 30?",
+      "default": "20: the kits cover seven teams of three.",
+      "since": "2026-03-09",
+      "doc": null
+    }
+  ],
+  "closeout": [],
+  "pending": [],
+  "changed": [
+    "One-page plan drafted 3/9."
+  ],
+  "review": [],
+  "links": {
+    "repo": null,
+    "branch": null,
+    "next_doc": null,
+    "other": []
+  },
+  "resume": {
+    "minutes": "10",
+    "steps": [
+      "Answer Leo on the cap.",
+      "Book the room through the club office.",
+      "Ask Ben for the battery count."
+    ],
+    "open": [],
+    "kickoff": "Resume the spring build night. Read projects/club-build-night/STATUS.md. On your first turn, before anything else, give me: where it stands in five lines, the decisions I owe in order with the default on each, and what changed since 3/9. Then draft the room booking request and show it to me before sending."
+  },
+  "notes": [],
+  "sources": [
+    "projects/club-build-night/STATUS.md"
+  ]
+}

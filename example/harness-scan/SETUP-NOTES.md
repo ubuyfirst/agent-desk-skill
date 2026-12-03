@@ -29,6 +29,22 @@ Project types: capstone, assignment, club site.
 | Trello (`trello` server) | cards assigned to you and comments since the last read, read only | every read |
 | School calendar (`school-calendar` server) | the next five days | every read |
 
+## Feature readiness
+
+From the table in `scan.md`, corrected with what I could reach at runtime. **on**: the desk shows it now. **ready**: what drives it is here, and the first read fills it. **needs a step**: the last column says what.
+
+| Feature | What drives it | What I found | Status | The one step that turns it on |
+|---|---|---|---|---|
+| Projects and their records | a record per project in `desk/projects/`, from each project's `STATUS.md`, `NEXT-SESSION-PROMPT.md` and `decisions.md` | 3 project folders, each with a status file and a kickoff | ready | Nothing: the first read writes the three records. |
+| Priority flags and lanes | `priority` on each record; `lanes` in `desk.config.json` and `lane` on each record | no lanes yet; `goals.md` has G1 to G3, one per project | ready | Flags work from the first read. Lanes are optional: ask, and I'll make G1 to G3 your lanes. |
+| The list and its folders | `apps` (or `areas`) with their topics in the config; `area` and `subarea` on each record | two areas, School and Club, no topics | ready | Nothing: the list shows one folder per area. Topics can wait until an area has more projects. |
+| The map | the same records; dot size from the session counts | no records yet | ready | Nothing: it draws after the first read. |
+| This week's two | `week_two` in `desk.json`, proposed from `goals.md`, the due dates and the calendar | `goals.md`; `school-calendar` answers | ready | Say yes (or swap one) when the first read proposes them. |
+| Last 24 hours | `last_day` in `desk.json`, written by every read | no read yet | ready | Nothing: it fills from the second read on. |
+| The sessions panel | `sessions.js`: your Claude Code transcripts for this folder, the git log, `sessions.md` | `sessions.md` (3 rows); no git repo; transcripts not checked (the example skips the user folder) | ready | Nothing: the morning refresh counts them. Commits count too once the folder is a git repo. |
+| The waiting-on-you board rows | decision sheets, Trello cards, the calendar | the capstone's `decisions.md`; `trello` answers, read only | ready | Nothing. A "yours to decide" file in the other two projects would add their questions (see suggestion 2). |
+| The vault | `node desk/vault.js`, from the records | no records yet; Obsidian not checked | needs a step | After the first read, run `node desk/vault.js` and open `desk/vault/` in Obsidian, if you use it. |
+
 ## Gaps and suggestions
 
 Offers only. Nothing here is built without your yes.

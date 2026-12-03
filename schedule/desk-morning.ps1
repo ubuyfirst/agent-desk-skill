@@ -47,6 +47,13 @@ if (-not (Test-Path $Desk)) { Write-Error ('No desk folder at ' + $Desk); exit 1
 if ($ShowOnly) { Show-Board; exit 0 }
 
 Write-Log 'morning run started'
+# The session counts first (no model), so the read can write yesterday's sessions panel from them.
+try {
+  $counted = & node (Join-Path $Desk 'sessions.js') --data $Desk 2>&1 | Select-Object -Last 1
+  Write-Log ('session counts: ' + $counted)
+} catch {
+  Write-Log ('session counts failed: ' + $_.Exception.Message)
+}
 $ok = $false
 $claude = $ClaudePath
 if (-not $claude) { $c = Get-Command claude -ErrorAction SilentlyContinue; if ($c) { $claude = $c.Source } }
@@ -68,7 +75,7 @@ if (-not $claude -or -not (Test-Path $claude)) {
   $allowed = @(
     'Read', 'Glob', 'Grep', 'Agent', 'Task', 'TodoWrite',
     ('Edit(' + $DeskDir + '/**)'), ('Write(' + $DeskDir + '/**)'),
-    ('Bash(node ' + $DeskDir + '/refresh.js:*)'), ('Bash(node ' + $DeskDir + '/render.js:*)'),
+    ('Bash(node ' + $DeskDir + '/refresh.js:*)'), ('Bash(node ' + $DeskDir + '/render.js:*)'), ('Bash(node ' + $DeskDir + '/sessions.js:*)'),
     'Bash(gh pr view:*)', 'Bash(gh pr list:*)', 'Bash(gh issue list:*)',
     'Bash(git log:*)', 'Bash(git status:*)', 'Bash(date:*)', 'PowerShell(Get-Date*)'
   )
